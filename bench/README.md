@@ -84,6 +84,26 @@ Matmul gains most from blocking and threads. LU at 256 loses to parallel overhea
 vectorised Cholesky beats the library’s blocked path at small sizes because the library pays for
 its panels and for allocating its result; the library’s full version wins at 1024.
 
+## Abstraction tax
+
+The matmul entry ends with a one-row abstraction-tax table at 1024:
+
+```text
+abstraction tax, one thread, n=1024, paired median of 7
+  n        direct   expression     noalias  expr tax noalias tax
+  1024      29.33        28.75       28.24     -0.2%       +0.7%
+```
+
+- `direct` calls `kernel::matmul(a, b, out, options{0})`.
+- `expression` is `out = a * b`.
+- `noalias` is `out.noalias() = a * b`.
+
+All three write into a preallocated destination, so no allocation is in the timed region. The
+row runs on one thread and reports the median of paired ratios over at least seven runs; one
+thread and the largest staged size keep OpenMP scheduling and thread-count drift out of the
+comparison. The tax is `100 * (path / direct - 1)`, so a negative value means the expression path
+measured faster. Expect values around zero; run-to-run noise on this laptop is a few percent.
+
 ## Other menu options
 
 - **thread sweep** — the kernel at powers of two up to the hardware count, half the
