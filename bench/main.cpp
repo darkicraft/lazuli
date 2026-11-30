@@ -18,6 +18,7 @@ namespace lazuli::bench {
 std::size_t hardware_threads();
 std::string thread_count_label();
 void run_cholesky(int repetitions);
+void run_custom(int repetitions);
 void run_lu(int repetitions);
 void run_matmul(int repetitions);
 void run_openblas(int repetitions);
@@ -74,6 +75,7 @@ void print_full_menu() {
     std::printf("  c  Cholesky     naive / SIMD / blocked 1t / full all\n");
     std::printf("  t  thread sweep matmul at %s threads\n", threads.c_str());
     std::printf("  o  OpenBLAS     reference, if built\n");
+    std::printf("  x  custom       one operation at a chosen matrix size\n");
     std::printf("  a  all staged   matmul + LU + Cholesky + thread sweep\n");
     std::printf("  i  iterations   set repetitions (current: %d)\n", repetitions);
     std::printf("  ?  help\n");
@@ -83,8 +85,8 @@ void print_full_menu() {
 void print_footer() {
     std::printf(
         "\n"
-        "[m]atmul [l]u [c]holesky [t]hreads [o]penblas [a]ll [i]terations "
-        "[?]help [q]uit\n");
+        "[m]atmul [l]u [c]holesky [t]hreads [o]penblas [x]custom\n"
+        "[a]ll [i]terations [?]help [q]uit\n");
 }
 
 void print_prompt() {
@@ -130,6 +132,9 @@ int main() {
             ran = true;
         } else if (command == "o" || command == "openblas" || command == "5") {
             lazuli::bench::run_openblas(repetitions);
+            ran = true;
+        } else if (command == "x" || command == "custom" || command == "8") {
+            lazuli::bench::run_custom(repetitions);
             ran = true;
         } else if (command == "a" || command == "all") {
             lazuli::bench::run_matmul(repetitions);

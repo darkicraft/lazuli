@@ -16,6 +16,7 @@ lazuli benchmark | AVX2 | 12 hardware threads | 3 iterations
   c  Cholesky     naive / SIMD / blocked 1t / full all
   t  thread sweep matmul at 1, 2, 4, 6, 8, 12 threads
   o  OpenBLAS     reference, if built
+  x  custom       one operation at a chosen matrix size
   a  all staged   matmul + LU + Cholesky + thread sweep
   i  iterations   set repetitions (current: 3)
   ?  help
@@ -24,14 +25,15 @@ lazuli benchmark | AVX2 | 12 hardware threads | 3 iterations
 bench [3]>
 ```
 
-The full menu is printed at startup and by `?`; after an operation only the one-line key
-footer and the prompt are printed. Mnemonic keys are the primary interface; `1`–`7` and the full
-names (`matmul`, `lu`, `cholesky`, `threads`, `openblas`, `all`, `iterations`, `help`, `quit`)
-are aliases. Input is trimmed and case-insensitive.
+The full menu is printed at startup and by `?`; after an operation only the two-line key
+footer and the prompt are printed. Mnemonic keys are the primary interface; `1`–`8` and the full
+names (`matmul`, `lu`, `cholesky`, `threads`, `openblas`, `custom`, `all`, `iterations`, `help`,
+`quit`) are aliases. Input is trimmed and case-insensitive.
 
 `iterations` controls how many timed repetitions each stage gets; the first run is always
 discarded. The `-O0` naive stage is slow at 1024, so use `1` for a quick look. `a` runs matmul,
-LU, Cholesky and the thread sweep in sequence for a report snapshot.
+LU, Cholesky and the thread sweep in sequence for a report snapshot. `x` runs one operation at
+one matrix size with the current iteration count.
 
 ## Layout
 
@@ -42,6 +44,7 @@ bench/
     matmul.cpp              run_matmul
     lu.cpp                  run_lu
     cholesky.cpp            run_cholesky
+    custom.cpp              run_custom
     threads.cpp             run_threads
     openblas.cpp            run_openblas
   references/
@@ -111,6 +114,9 @@ measured faster. Expect values around zero; run-to-run noise on this laptop is a
   1, 2, 4, 6, 8, 12; on 64 it is 1, 2, 4, 8, 16, 32, 64.
 - **OpenBLAS reference** — if `pkg-config` found OpenBLAS at configure time. One thread and the
   hardware thread count; the numbers are indicative only.
+- **custom** — prompts for one staged operation (`m`, `l`, `c` or `t`) and a matrix size from 1
+  to 8192, then runs only that row with the current iteration count. It does not run the other
+  sizes or the abstraction tax.
 
 ## Naive reference and validator
 

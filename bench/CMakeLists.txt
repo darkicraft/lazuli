@@ -19,6 +19,7 @@ if(LAZULI_BUILD_BENCH)
         main.cpp
         common/bench.cpp
         operations/cholesky.cpp
+        operations/custom.cpp
         operations/lu.cpp
         operations/matmul.cpp
         operations/openblas.cpp
