@@ -116,12 +116,11 @@ template <scalar T>
         for (std::size_t row = width; row < rows; ++row) {
             T* target = &at(row, 0);
             for (std::size_t column = 0; column < width; ++column) {
-                const T* pivot_row = &at(column, 0);
                 T value = target[column];
                 for (std::size_t inner = 0; inner < column; ++inner) {
-                    value -= target[inner] * pivot_row[inner];
+                    value -= target[inner] * at(inner, column);
                 }
-                target[column] = value / pivot_row[column];
+                target[column] = value / at(column, column);
             }
         }
 
@@ -133,6 +132,20 @@ template <scalar T>
 
         if (end < n) {
             const std::size_t trailing = n - end;
+
+            // Solve L11 U12 = A12 before the trailing update. The panel only factors the
+            // diagonal block and its lower rows; the right-hand block still holds the original
+            // A12, and the update below needs L11^-1 A12, not A12.
+            for (std::size_t row = 0; row < width; ++row) {
+                for (std::size_t column = 0; column < trailing; ++column) {
+                    T value = work(k + row, end + column);
+                    for (std::size_t inner = 0; inner < row; ++inner) {
+                        value -= at(row, inner) * work(k + inner, end + column);
+                    }
+                    work(k + row, end + column) = value;
+                }
+            }
+
             kernel::matmul_subtract(work.block(end, k, trailing, width),
                                     work.block(k, end, width, trailing),
                                     work.block(end, end, trailing, trailing),

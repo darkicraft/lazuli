@@ -7,7 +7,22 @@
 #include <cmath>
 #include <cstddef>
 
+namespace lazuli::bench::naive {
+
+void matmul(const lazuli::detail::matrix_view<const double>& a,
+            const lazuli::detail::matrix_view<const double>& b,
+            lazuli::detail::matrix_view<double> out);
+
+}  // namespace lazuli::bench::naive
+
 namespace {
+
+[[nodiscard]] lazuli::matrix<double> naive_product(const lazuli::matrix<double>& left,
+                                                   const lazuli::matrix<double>& right) {
+    lazuli::matrix<double> product(left.rows(), right.cols());
+    lazuli::bench::naive::matmul(left, right, product);
+    return product;
+}
 
 [[nodiscard]] double max_abs_difference(const lazuli::matrix<double>& left,
                                         const lazuli::matrix<double>& right) {
@@ -66,8 +81,17 @@ TEST_CASE("decomp: LU on a random matrix reproduces PA") {
     const auto a = lazuli::matrix<double>::random(40, 40, 7, {-1.0, 1.0});
     const auto factors = lazuli::nt::lu(a);
     REQUIRE(factors.has_value());
-    const lazuli::matrix<double> product = factors->l * factors->u;
-    const lazuli::matrix<double> expected = permutation_of(*factors) * a;
+    const lazuli::matrix<double> product = naive_product(factors->l, factors->u);
+    const lazuli::matrix<double> expected = naive_product(permutation_of(*factors), a);
+    REQUIRE(max_abs_difference(product, expected) <= 1e-10);
+}
+
+TEST_CASE("decomp: LU reproduces PA across a panel boundary") {
+    const auto a = lazuli::matrix<double>::random(96, 96, 67, {-1.0, 1.0});
+    const auto factors = lazuli::nt::lu(a);
+    REQUIRE(factors.has_value());
+    const lazuli::matrix<double> product = naive_product(factors->l, factors->u);
+    const lazuli::matrix<double> expected = naive_product(permutation_of(*factors), a);
     REQUIRE(max_abs_difference(product, expected) <= 1e-10);
 }
 
