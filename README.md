@@ -139,6 +139,18 @@ or aborts if the library itself was built without exceptions.
 | Display | `std::format` (and `std::print`/`std::println` where `<print>` exists): compact, `{:#}` per row, per-element specs, NumPy-style truncation |
 | Helpers | `matrix<T>::identity`, `.norm()`, `.approx_equal(other, tolerance)` |
 
+## Validation
+
+The test suite uses Catch2 and independent naive C++ oracles; it also checks algebraic identities
+such as `P A = L U`, `L Lᵀ = A`, `Q R = A`, `A A⁻¹ = I`, and solve residuals.
+
+Two external checks run in CI:
+
+- `tools/validate_matmul.py` compares matmul with `numpy.matmul`.
+- `tools/validate_decomp.py` compares LU, Cholesky, QR, eigenvalues, solve, determinant, and
+  inverse with NumPy's LAPACK-backed `numpy.linalg`, and compares the LU and QR factors with
+  `scipy.linalg`.
+
 ## Threading
 
 Thread count is a per-call setting; the library never changes process-wide

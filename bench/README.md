@@ -53,6 +53,7 @@ bench/
     openblas.*              optional OpenBLAS wrapper
   common/bench.cpp          best_of, gflops, stage-row formatting
   tools/validate_matmul.cpp file-backed matmul validator
+  tools/validate_decomp.cpp file-backed decomposition validator
 ```
 
 The menu is the benchmark. `tools/validate_matmul.cpp` is not a menu entry; it is the
@@ -126,5 +127,9 @@ measured faster. Expect values around zero; run-to-run noise on this laptop is a
 matmul as their independent correctness reference. It is compiled with `-O0`.
 
 `bench/tools/validate_matmul.cpp` builds `build/bench/tools/validate_matmul`. It reads two `.lzm`
-files, runs matmul, and writes the result for the NumPy check in
-`tools/validate_matmul.py`.
+files, runs matmul, and writes the result for the NumPy check in `tools/validate_matmul.py`.
+
+`bench/tools/validate_decomp.cpp` builds `build/bench/tools/validate_decomp`. It runs one
+decomposition or derived operation on a `.lzm` input and writes the factors or result for
+`tools/validate_decomp.py`, which compares against NumPy's LAPACK-backed `numpy.linalg` and
+against the LU/QR factors from `scipy.linalg`.

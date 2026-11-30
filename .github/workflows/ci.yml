@@ -37,6 +37,36 @@ jobs:
           clang-format --version
           git ls-files -z '*.cpp' '*.hpp' | xargs -0 clang-format --dry-run --Werror
 
+  validation:
+    name: numpy-validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build g++-13
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install NumPy and SciPy
+        run: pip install numpy scipy
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++-13 \
+            -DLAZULI_BUILD_TESTS=OFF \
+            -DLAZULI_BUILD_EXAMPLES=OFF \
+            -DLAZULI_WARNINGS_AS_ERRORS=ON
+      - name: Build validators
+        run: cmake --build build --target bench_validate_matmul bench_validate_decomp
+      - name: Matmul against NumPy
+        run: python tools/validate_matmul.py --size 256 --seed 0
+      - name: Decompositions against NumPy
+        run: python tools/validate_decomp.py --size 256 --seed 0
+
   build:
     name: ${{ matrix.name }}-${{ matrix.build_type }}
     runs-on: ubuntu-24.04

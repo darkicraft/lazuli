@@ -55,4 +55,15 @@ if(LAZULI_BUILD_BENCH)
         PROPERTIES OUTPUT_NAME validate_matmul
                    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bench/tools"
                    FOLDER "bench")
+
+    add_executable(bench_validate_decomp tools/validate_decomp.cpp)
+    target_link_libraries(bench_validate_decomp PRIVATE lazuli::lazuli)
+    target_include_directories(bench_validate_decomp
+                               PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    lazuli_set_warnings(bench_validate_decomp)
+    set_target_properties(
+        bench_validate_decomp
+        PROPERTIES OUTPUT_NAME validate_decomp
+                   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bench/tools"
+                   FOLDER "bench")
 endif()

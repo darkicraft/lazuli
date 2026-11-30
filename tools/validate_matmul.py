@@ -108,10 +108,11 @@ def main() -> int:
     else:
         print(f"kept: {workdir}")
 
+    label = "kernel" if options.kernel else "naive reference"
     if relative > 1e-12:
-        print("FAIL: naive reference disagrees with NumPy", file=sys.stderr)
+        print(f"FAIL: {label} disagrees with NumPy", file=sys.stderr)
         return 1
-    print("PASS: naive reference agrees with NumPy")
+    print(f"PASS: {label} agrees with NumPy")
     return 0
 
 
