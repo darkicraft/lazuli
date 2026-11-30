@@ -16,6 +16,7 @@ option(LAZULI_BUILD_TESTS "Build the test suite" ON)
 option(LAZULI_BUILD_EXAMPLES "Build the examples" ON)
 option(LAZULI_BUILD_BENCH "Build the benchmark executables" ON)
 option(LAZULI_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" ON)
+option(LAZULI_VALIDATE_NUMPY "Register NumPy/SciPy validation with CTest" OFF)
 
 # Apply the project's warning set to a target.
 function(lazuli_set_warnings target)

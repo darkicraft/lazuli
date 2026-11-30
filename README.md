@@ -28,6 +28,7 @@ Useful options:
 -DLAZULI_BUILD_EXAMPLES=OFF
 -DLAZULI_BUILD_BENCH=OFF
 -DLAZULI_WARNINGS_AS_ERRORS=OFF
+-DLAZULI_VALIDATE_NUMPY=ON
 ```
 
 CI builds the minimum GCC and Clang, runs ASan/UBSan, checks the
@@ -150,6 +151,10 @@ Two external checks run in CI:
 - `tools/validate_decomp.py` compares LU, Cholesky, QR, eigenvalues, solve, determinant, and
   inverse with NumPy's LAPACK-backed `numpy.linalg`, and compares the LU and QR factors with
   `scipy.linalg`.
+
+To run them through CTest, configure with `-DLAZULI_VALIDATE_NUMPY=ON` and run
+`ctest -L validation`. The tests are only registered when Python can import NumPy and SciPy; point
+`-DPython3_EXECUTABLE` at a virtual environment if needed.
 
 ## Threading
 

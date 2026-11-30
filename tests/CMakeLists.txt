@@ -62,3 +62,42 @@ target_include_directories(
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 lazuli_set_warnings(lazuli_public_surface)
 target_compile_options(lazuli_public_surface PRIVATE -fno-exceptions)
+
+# Optional external validation. It needs the benchmark validators, Python 3,
+# NumPy and SciPy; when any of those are missing the tests are not registered.
+if(LAZULI_VALIDATE_NUMPY)
+    find_package(Python3 QUIET COMPONENTS Interpreter)
+    if(NOT Python3_Interpreter_FOUND)
+        message(WARNING "LAZULI_VALIDATE_NUMPY: Python 3 was not found")
+    elseif(NOT LAZULI_BUILD_BENCH)
+        message(WARNING "LAZULI_VALIDATE_NUMPY needs LAZULI_BUILD_BENCH")
+    else()
+        execute_process(
+            COMMAND ${Python3_EXECUTABLE} -c "import numpy, scipy"
+            RESULT_VARIABLE lazuli_validation_python
+            OUTPUT_QUIET ERROR_QUIET)
+        if(lazuli_validation_python EQUAL 0)
+            add_test(
+                NAME validation:matmul
+                COMMAND
+                    ${Python3_EXECUTABLE}
+                    ${PROJECT_SOURCE_DIR}/tools/validate_matmul.py
+                    --bench ${PROJECT_BINARY_DIR}/bench/tools/validate_matmul
+                    --size 256 --seed 0)
+            add_test(
+                NAME validation:decomp
+                COMMAND
+                    ${Python3_EXECUTABLE}
+                    ${PROJECT_SOURCE_DIR}/tools/validate_decomp.py
+                    --bench ${PROJECT_BINARY_DIR}/bench/tools/validate_decomp
+                    --size 256 --seed 0)
+            set_tests_properties(
+                validation:matmul validation:decomp
+                PROPERTIES LABELS validation TIMEOUT 300)
+        else()
+            message(
+                WARNING
+                    "LAZULI_VALIDATE_NUMPY: NumPy/SciPy not importable")
+        endif()
+    endif()
+endif()
