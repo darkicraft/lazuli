@@ -191,6 +191,8 @@ cmake --build build --target bench
 
 - [Catch2](https://github.com/catchorg/Catch2) v3.16.1 — tests only, fetched at
   configure time.
+- [NumPy](https://numpy.org/) and [SciPy](https://scipy.org/) — external
+  validation only, never linked or shipped.
 - [OpenBLAS](https://www.openblas.net/) — optional benchmark reference,
   detected with `pkg-config`; never linked into the library.
 
