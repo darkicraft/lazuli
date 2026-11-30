@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+      - develop
+  path_filters:
+    - "!**/build/**"
+    - "!.deps/**"
+    - "!.venv/**"
+    - "!docs/**"
+    - "!compile_commands.json"
+  path_instructions:
+    - path: "include/**"
+      instructions: |
+        C++20 public headers. Check ODR, include hygiene, const-correctness, exception safety,
+        and that detail:: names stay out of the umbrella alias block.
+    - path: "src/**"
+      instructions: |
+        Check OpenMP data races, allocation in hot loops, AVX2/FMA fallbacks, and error paths.
+    - path: "bench/**"
+      instructions: |
+        Demo and benchmark code, not shipped. Prefer clarity. Check that timings exclude
+        allocation, results are consumed, and the custom entry stays practical at large sizes.
+    - path: "tests/**"
+      instructions: |
+        Check coverage of failure paths and comparisons against the independent naive oracle.
+    - path: "tools/**"
+      instructions: |
+        Validation scripts must compare against NumPy/LAPACK-backed references and fail loudly
+        on shape, tolerance, or subprocess errors.
+chat:
+  auto_reply: true
