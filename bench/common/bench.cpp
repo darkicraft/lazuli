@@ -98,4 +98,12 @@ void print_stage_row(std::size_t n, double naive, double simd, double blocked, d
                 full / naive);
 }
 
+void print_library_header() {
+    std::printf("  %-5s %11s %10s %12s\n", "n", "blocked/1t", "full/all", "full/blocked");
+}
+
+void print_library_row(std::size_t n, double blocked, double full) {
+    std::printf("  %-5zu %11.2f %10.2f %11.1fx\n", n, blocked, full, full / blocked);
+}
+
 }  // namespace lazuli::bench

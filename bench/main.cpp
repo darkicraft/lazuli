@@ -85,8 +85,7 @@ void print_full_menu() {
 void print_footer() {
     std::printf(
         "\n"
-        "[m]atmul [l]u [c]holesky [t]hreads [o]penblas [x]custom\n"
-        "[a]ll [i]terations [?]help [q]uit\n");
+        "[m]atmul [l]u [c]hol [t]hreads [o]penblas [x]custom [a]ll [i]ter [?]help [q]uit\n");
 }
 
 void print_prompt() {

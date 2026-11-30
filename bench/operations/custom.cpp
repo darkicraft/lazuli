@@ -8,11 +8,11 @@
 
 namespace lazuli::bench {
 
-void print_stage_header();
+void print_library_header();
 void print_thread_header();
-void run_cholesky_at(std::size_t n, int repetitions);
-void run_lu_at(std::size_t n, int repetitions);
-void run_matmul_at(std::size_t n, int repetitions);
+void run_cholesky_library_at(std::size_t n, int repetitions);
+void run_lu_library_at(std::size_t n, int repetitions);
+void run_matmul_library_at(std::size_t n, int repetitions);
 void run_threads_at(std::size_t n, int repetitions);
 
 }  // namespace lazuli::bench
@@ -75,21 +75,23 @@ void run_custom(int repetitions) {
         std::printf("invalid matrix size; expected an integer from 1 to 8192\n");
         return;
     }
+    if (n > 2048) {
+        std::printf("  (large size: the one-thread stage runs first and can take minutes)\n");
+        std::fflush(stdout);
+    }
 
     if (operation == "m" || operation == "matmul") {
-        std::printf("\nmatmul, double, n=%zu, best of %d\n", n, repetitions);
-        print_stage_header();
-        run_matmul_at(n, repetitions);
+        std::printf("\nmatmul, double, n=%zu, best of %d (library only)\n", n, repetitions);
+        print_library_header();
+        run_matmul_library_at(n, repetitions);
     } else if (operation == "l" || operation == "lu") {
-        std::printf("\nLU, double, n=%zu, best of %d\n", n, repetitions);
-        print_stage_header();
-        run_lu_at(n, repetitions);
+        std::printf("\nLU, double, n=%zu, best of %d (library only)\n", n, repetitions);
+        print_library_header();
+        run_lu_library_at(n, repetitions);
     } else if (operation == "c" || operation == "cholesky") {
-        std::printf("\nCholesky, double, n=%zu, best of %d\n", n, repetitions);
-        std::printf(
-            "  (library cholesky allocates its result; naive/SIMD factor a preallocated copy)\n");
-        print_stage_header();
-        run_cholesky_at(n, repetitions);
+        std::printf("\nCholesky, double, n=%zu, best of %d (library only)\n", n, repetitions);
+        print_library_header();
+        run_cholesky_library_at(n, repetitions);
     } else {
         std::printf("\nmatmul thread sweep, double, n=%zu, best of %d\n", n, repetitions);
         print_thread_header();

@@ -14,6 +14,7 @@ double best_of(int count, const std::function<void()>& prepare, const std::funct
 double gflops(double flops, double seconds);
 void print_stage_header();
 void print_stage_row(std::size_t n, double naive, double simd, double blocked, double full);
+void print_library_row(std::size_t n, double blocked, double full);
 
 namespace naive {
 void matmul(const lazuli::detail::matrix_view<const double>& a,
@@ -49,6 +50,20 @@ void run_matmul_at(std::size_t n, int repetitions) {
         best_of(repetitions, zero, [&] { lazuli::detail::kernel::matmul(a, b, out, options{0}); });
     print_stage_row(
         n, gflops(flops, naive), gflops(flops, simd), gflops(flops, blocked), gflops(flops, full));
+}
+
+void run_matmul_library_at(std::size_t n, int repetitions) {
+    const auto a = matrix<double>::random(n, n, 1, {-1.0, 1.0});
+    const auto b = matrix<double>::random(n, n, 2, {-1.0, 1.0});
+    matrix<double> out(n, n);
+    const double flops =
+        2.0 * static_cast<double>(n) * static_cast<double>(n) * static_cast<double>(n);
+    const auto zero = [&out] { out.fill(0.0); };
+    const double blocked =
+        best_of(repetitions, zero, [&] { lazuli::detail::kernel::matmul(a, b, out, options{1}); });
+    const double full =
+        best_of(repetitions, zero, [&] { lazuli::detail::kernel::matmul(a, b, out, options{0}); });
+    print_library_row(n, gflops(flops, blocked), gflops(flops, full));
 }
 
 void run_matmul(int repetitions) {

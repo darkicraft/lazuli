@@ -25,7 +25,7 @@ lazuli benchmark | AVX2 | 12 hardware threads | 3 iterations
 bench [3]>
 ```
 
-The full menu is printed at startup and by `?`; after an operation only the two-line key
+The full menu is printed at startup and by `?`; after an operation only the one-line key
 footer and the prompt are printed. Mnemonic keys are the primary interface; `1`–`8` and the full
 names (`matmul`, `lu`, `cholesky`, `threads`, `openblas`, `custom`, `all`, `iterations`, `help`,
 `quit`) are aliases. Input is trimmed and case-insensitive.
@@ -114,9 +114,11 @@ measured faster. Expect values around zero; run-to-run noise on this laptop is a
   1, 2, 4, 6, 8, 12; on 64 it is 1, 2, 4, 8, 16, 32, 64.
 - **OpenBLAS reference** — if `pkg-config` found OpenBLAS at configure time. One thread and the
   hardware thread count; the numbers are indicative only.
-- **custom** — prompts for one staged operation (`m`, `l`, `c` or `t`) and a matrix size from 1
-  to 8192, then runs only that row with the current iteration count. It does not run the other
-  sizes or the abstraction tax.
+- **custom** — prompts for one operation (`m`, `l`, `c` or `t`) and a matrix size from 1 to 8192,
+  then runs only that operation at that size with the current iteration count. `m`, `l` and `c`
+  use the library stages (`blocked/1t`, `full/all`) and skip the `-O0` naive/SIMD stages, which
+  are impractical at arbitrary sizes; `t` runs the thread sweep at that size. It does not run the
+  abstraction tax.
 
 ## Naive reference and validator
 
