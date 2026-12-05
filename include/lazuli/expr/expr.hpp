@@ -10,7 +10,7 @@
 
 #include <lazuli/core/options.hpp>
 #include <lazuli/core/scalar.hpp>
-#include <lazuli/kernel/matmul.hpp>
+#include <lazuli/linalg/matmul.hpp>
 #include <lazuli/matrix/like.hpp>
 #include <lazuli/matrix/matrix.hpp>
 
@@ -256,7 +256,7 @@ class product {
 
     void assign_to(matrix_view<value_type> out, options settings = {}) const {
         configure(settings);
-        kernel::matmul(left_view(), right_view(), out, settings);
+        linalg::matmul(left_view(), right_view(), out, settings);
     }
 
     void configure(options settings) const {

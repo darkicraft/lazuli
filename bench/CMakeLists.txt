@@ -18,12 +18,12 @@ if(LAZULI_BUILD_BENCH)
         bench
         main.cpp
         common/bench.cpp
-        operations/cholesky.cpp
-        operations/custom.cpp
-        operations/lu.cpp
-        operations/matmul.cpp
-        operations/openblas.cpp
-        operations/threads.cpp
+        linalg/cholesky.cpp
+        linalg/custom.cpp
+        linalg/lu.cpp
+        linalg/matmul.cpp
+        linalg/openblas.cpp
+        linalg/threads.cpp
         references/simd/matmul.cpp
         references/simd/lu_cholesky.cpp)
     target_link_libraries(bench PRIVATE lazuli::lazuli lazuli_naive)

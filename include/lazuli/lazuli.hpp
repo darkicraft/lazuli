@@ -10,10 +10,10 @@
 #include <lazuli/core/error.hpp>
 #include <lazuli/core/expected.hpp>
 #include <lazuli/core/options.hpp>
-#include <lazuli/decomp/decomp.hpp>
 #include <lazuli/expr/expr.hpp>
 #include <lazuli/facade.hpp>
 #include <lazuli/io/io.hpp>
+#include <lazuli/linalg/linalg.hpp>
 #include <lazuli/matrix/format.hpp>
 #include <lazuli/matrix/matrix.hpp>
 #include <lazuli/matrix/vector.hpp>
@@ -81,13 +81,13 @@ using detail::matrix_view;
 using detail::vector;
 
 /// The factors of `P A = L U`.
-using detail::decomp::lu_result;
+using detail::linalg::lu_result;
 
 /// The factors of `A = Q R`.
-using detail::decomp::qr_result;
+using detail::linalg::qr_result;
 
 /// Determinant, zero for a singular matrix.
-using detail::decomp::det;
+using detail::linalg::det;
 
 /// Stable, human readable spelling of an error code.
 using detail::to_string;

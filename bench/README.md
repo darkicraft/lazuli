@@ -40,7 +40,7 @@ one matrix size with the current iteration count.
 ```text
 bench/
   main.cpp                  menu and dispatch only
-  operations/               one file per menu entry
+  linalg/                   one file per menu entry
     matmul.cpp              run_matmul
     lu.cpp                  run_lu
     cholesky.cpp            run_cholesky
@@ -98,7 +98,7 @@ abstraction tax, one thread, n=1024, paired median of 7
   1024      29.33        28.75       28.24     -0.2%       +0.7%
 ```
 
-- `direct` calls `kernel::matmul(a, b, out, options{0})`.
+- `direct` calls `linalg::matmul(a, b, out, options{0})`.
 - `expression` is `out = a * b`.
 - `noalias` is `out.noalias() = a * b`.
 

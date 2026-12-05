@@ -37,13 +37,13 @@ add_library(
     lazuli STATIC
     src/core/allocation.cpp
     src/core/error.cpp
-    src/decomp/cholesky.cpp
-    src/decomp/derived.cpp
-    src/decomp/eigen.cpp
-    src/decomp/lu.cpp
-    src/decomp/qr.cpp
+    src/linalg/cholesky.cpp
+    src/linalg/derived.cpp
+    src/linalg/eigen.cpp
+    src/linalg/lu.cpp
+    src/linalg/qr.cpp
     src/io/io.cpp
-    src/kernel/matmul.cpp)
+    src/linalg/matmul.cpp)
 add_library(lazuli::lazuli ALIAS lazuli)
 
 target_compile_features(lazuli PUBLIC cxx_std_20)

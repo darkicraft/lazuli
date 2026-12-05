@@ -15,11 +15,11 @@ The binary is named after the source file, and the build mirrors this tree:
 | `examples/matrix/views.cpp` | `build/examples/matrix/views` |
 | `examples/matrix/random.cpp` | `build/examples/matrix/random` |
 | `examples/vector/basic.cpp` | `build/examples/vector/basic` |
-| `examples/decomp/lu.cpp` | `build/examples/decomp/lu` |
-| `examples/decomp/solve.cpp` | `build/examples/decomp/solve` |
-| `examples/decomp/cholesky.cpp` | `build/examples/decomp/cholesky` |
-| `examples/decomp/qr.cpp` | `build/examples/decomp/qr` |
-| `examples/decomp/eigen.cpp` | `build/examples/decomp/eigen` |
+| `examples/linalg/lu.cpp` | `build/examples/linalg/lu` |
+| `examples/linalg/solve.cpp` | `build/examples/linalg/solve` |
+| `examples/linalg/cholesky.cpp` | `build/examples/linalg/cholesky` |
+| `examples/linalg/qr.cpp` | `build/examples/linalg/qr` |
+| `examples/linalg/eigen.cpp` | `build/examples/linalg/eigen` |
 | `examples/io/basic.cpp` | `build/examples/io/basic` |
 | `examples/expr/basic.cpp` | `build/examples/expr/basic` |
 | `examples/expr/threads.cpp` | `build/examples/expr/threads` |
@@ -45,7 +45,7 @@ cmake --build build --target matrix_basic
 - **`expr/basic`** — lazy expressions: a fused elementwise chain, a product that writes straight
   into the destination, a product inside a larger expression, `noalias()`, `eval()`, a transposed
   operand, and a matrix-vector product.
-- **`decomp/lu`, `decomp/solve`, `decomp/cholesky`, `decomp/qr`, `decomp/eigen`** — `lu` with
+- **`linalg/lu`, `linalg/solve`, `linalg/cholesky`, `linalg/qr`, `linalg/eigen`** — `lu` with
   partial pivoting, the in-place factorisation, `solve`, `det`, `inverse`, `cholesky`,
   Householder `qr`, `eigenvalues`, and the same failure through the throwing and no-throw
   facades.

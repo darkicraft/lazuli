@@ -6,8 +6,8 @@
 // Operands come from files on purpose: nothing on the timed path may be visible to the compiler
 // as a constant.
 
-#include <lazuli/kernel/matmul.hpp>
 #include <lazuli/lazuli.hpp>
+#include <lazuli/linalg/matmul.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -112,7 +112,7 @@ int main(int argc, char** argv) {
         out.fill(0.0);
         const auto start = std::chrono::steady_clock::now();
         if (use_kernel) {
-            lazuli::detail::kernel::matmul(a, b, out);
+            lazuli::detail::linalg::matmul(a, b, out);
         } else {
             lazuli::bench::naive::matmul(a, b, out);
         }

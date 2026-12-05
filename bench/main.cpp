@@ -3,7 +3,7 @@
 //   cmake --build build/release --target bench
 //   ./build/release/bench/bench
 //
-// Each operation lives in operations/<name>.cpp; the reference implementations live under
+// Each operation lives in linalg/<name>.cpp; the reference implementations live under
 // references/. This file only owns the menu and the iteration setting.
 
 #include <cctype>

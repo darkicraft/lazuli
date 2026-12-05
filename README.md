@@ -40,7 +40,7 @@ source tree. For example:
 ```text
 examples/matrix/basic.cpp      -> build/examples/matrix/basic
 examples/expr/basic.cpp        -> build/examples/expr/basic
-examples/decomp/lu.cpp         -> build/examples/decomp/lu
+examples/linalg/lu.cpp         -> build/examples/linalg/lu
 examples/io/basic.cpp          -> build/examples/io/basic
 examples/errors/handling.cpp   -> build/examples/errors/handling
 ```
@@ -48,8 +48,8 @@ examples/errors/handling.cpp   -> build/examples/errors/handling
 Run one from the repository root:
 
 ```shell
-cmake --build build --target decomp_lu
-./build/examples/decomp/lu
+cmake --build build --target linalg_lu
+./build/examples/linalg/lu
 ```
 
 The full list is in [`examples/README.md`](examples/README.md).

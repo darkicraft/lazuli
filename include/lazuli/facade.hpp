@@ -12,8 +12,8 @@
 /// equivalent.
 
 #include <lazuli/core/error.hpp>
-#include <lazuli/decomp/decomp.hpp>
 #include <lazuli/io/io.hpp>
+#include <lazuli/linalg/linalg.hpp>
 
 #include <cstddef>
 #include <filesystem>
@@ -23,14 +23,14 @@
 /// The no-throw facade: every fallible operation returns `expected`.
 namespace lazuli::nt {
 
-using detail::decomp::cholesky;
-using detail::decomp::det;
-using detail::decomp::eigenvalues;
-using detail::decomp::inverse;
-using detail::decomp::lu;
-using detail::decomp::lu_in_place;
-using detail::decomp::qr;
-using detail::decomp::solve;
+using detail::linalg::cholesky;
+using detail::linalg::det;
+using detail::linalg::eigenvalues;
+using detail::linalg::inverse;
+using detail::linalg::lu;
+using detail::linalg::lu_in_place;
+using detail::linalg::qr;
+using detail::linalg::solve;
 
 /// Reading and writing matrices without exceptions.
 namespace io {
@@ -49,8 +49,8 @@ namespace lazuli {
 
 /// Factors a square matrix: `P A = L U`.
 template <detail::scalar T>
-detail::decomp::lu_result<T> lu(const detail::matrix<T>& a, detail::options settings = {}) {
-    auto result = detail::decomp::lu(a, settings);
+detail::linalg::lu_result<T> lu(const detail::matrix<T>& a, detail::options settings = {}) {
+    auto result = detail::linalg::lu(a, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -62,7 +62,7 @@ template <detail::scalar T>
 detail::vector<T> solve(const detail::matrix<T>& a,
                         const detail::vector<T>& b,
                         detail::options settings = {}) {
-    auto result = detail::decomp::solve(a, b, settings);
+    auto result = detail::linalg::solve(a, b, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -72,7 +72,7 @@ detail::vector<T> solve(const detail::matrix<T>& a,
 /// Inverse through the LU factors.
 template <detail::scalar T>
 detail::matrix<T> inverse(const detail::matrix<T>& a, detail::options settings = {}) {
-    auto result = detail::decomp::inverse(a, settings);
+    auto result = detail::linalg::inverse(a, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -82,7 +82,7 @@ detail::matrix<T> inverse(const detail::matrix<T>& a, detail::options settings =
 /// Cholesky factor `L` with `L L^T = A`, for symmetric positive-definite matrices.
 template <detail::scalar T>
 detail::matrix<T> cholesky(const detail::matrix<T>& a, detail::options settings = {}) {
-    auto result = detail::decomp::cholesky(a, settings);
+    auto result = detail::linalg::cholesky(a, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -93,7 +93,7 @@ detail::matrix<T> cholesky(const detail::matrix<T>& a, detail::options settings 
 /// above it. Returns the row permutation.
 template <detail::scalar T>
 std::vector<std::size_t> lu_in_place(detail::matrix_view<T> work, detail::options settings = {}) {
-    auto result = detail::decomp::lu_in_place(work, settings);
+    auto result = detail::linalg::lu_in_place(work, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -102,8 +102,8 @@ std::vector<std::size_t> lu_in_place(detail::matrix_view<T> work, detail::option
 
 /// Householder QR: `A = Q R` with `Q` orthogonal.
 template <detail::scalar T>
-detail::decomp::qr_result<T> qr(const detail::matrix<T>& a, detail::options settings = {}) {
-    auto result = detail::decomp::qr(a, settings);
+detail::linalg::qr_result<T> qr(const detail::matrix<T>& a, detail::options settings = {}) {
+    auto result = detail::linalg::qr(a, settings);
     if (!result) {
         detail::fail(result.error());
     }
@@ -113,7 +113,7 @@ detail::decomp::qr_result<T> qr(const detail::matrix<T>& a, detail::options sett
 /// Eigenvalues of a symmetric matrix, ascending.
 template <detail::scalar T>
 detail::vector<T> eigenvalues(const detail::matrix<T>& a) {
-    auto result = detail::decomp::eigenvalues(a);
+    auto result = detail::linalg::eigenvalues(a);
     if (!result) {
         detail::fail(result.error());
     }
@@ -169,7 +169,7 @@ inline constexpr bool dependent_false = false;
 namespace lazuli {
 
 template <detail::scalar T>
-detail::decomp::lu_result<T> lu(const detail::matrix<T>&, detail::options = {}) {
+detail::linalg::lu_result<T> lu(const detail::matrix<T>&, detail::options = {}) {
     static_assert(detail::dependent_false<T>,
                   "lazuli: this translation unit has exceptions disabled; use lazuli::nt::lu "
                   "instead");
@@ -209,7 +209,7 @@ std::vector<std::size_t> lu_in_place(detail::matrix_view<T>, detail::options = {
 }
 
 template <detail::scalar T>
-detail::decomp::qr_result<T> qr(const detail::matrix<T>&, detail::options = {}) {
+detail::linalg::qr_result<T> qr(const detail::matrix<T>&, detail::options = {}) {
     static_assert(detail::dependent_false<T>,
                   "lazuli: this translation unit has exceptions disabled; use lazuli::nt::qr "
                   "instead");

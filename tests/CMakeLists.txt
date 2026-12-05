@@ -25,17 +25,17 @@ add_executable(
     core/error.cpp
     core/expected.cpp
     core/facade.cpp
-    decomp/cholesky.cpp
-    decomp/derived.cpp
-    decomp/eigen.cpp
-    decomp/lu.cpp
-    decomp/qr.cpp
+    linalg/cholesky.cpp
+    linalg/derived.cpp
+    linalg/eigen.cpp
+    linalg/lu.cpp
+    linalg/qr.cpp
     expr/alias.cpp
     expr/elementwise.cpp
     expr/matmul.cpp
     expr/vector.cpp
     io/io.cpp
-    kernel/matmul.cpp
+    linalg/matmul.cpp
     matrix/fill.cpp
     matrix/helpers.cpp
     matrix/matrix.cpp
