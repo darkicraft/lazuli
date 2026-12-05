@@ -37,7 +37,11 @@ add_library(
     lazuli STATIC
     src/core/allocation.cpp
     src/core/error.cpp
-    src/decomp/decomp.cpp
+    src/decomp/cholesky.cpp
+    src/decomp/derived.cpp
+    src/decomp/eigen.cpp
+    src/decomp/lu.cpp
+    src/decomp/qr.cpp
     src/io/io.cpp
     src/kernel/matmul.cpp)
 add_library(lazuli::lazuli ALIAS lazuli)

@@ -25,7 +25,10 @@ add_executable(
     core/error.cpp
     core/expected.cpp
     core/facade.cpp
-    decomp/decomp.cpp
+    decomp/cholesky.cpp
+    decomp/derived.cpp
+    decomp/eigen.cpp
+    decomp/lu.cpp
     decomp/qr.cpp
     expr/alias.cpp
     expr/elementwise.cpp
