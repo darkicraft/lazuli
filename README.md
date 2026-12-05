@@ -56,8 +56,8 @@ The full list is in [`examples/README.md`](examples/README.md).
 
 ## Consumption
 
-There are no install rules or `find_package(lazuli)` config yet. Consume the source tree with
-`add_subdirectory` or `FetchContent`:
+Install and export are not planned. Consume the source tree with `add_subdirectory` or
+`FetchContent`:
 
 ```cmake
 set(LAZULI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -189,7 +189,7 @@ cmake --build build --target bench
 - Binary I/O only; no MatrixMarket or text format yet.
 - Linux is the supported target; Windows is deferred until after the last
   milestone.
-- `find_package(lazuli)` and install rules are not implemented yet.
+- Install/export and `find_package(lazuli)` are not planned.
 - The API is alpha; names and signatures may change.
 
 ## Third-party dependencies
